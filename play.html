@@ -3,171 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play - Shawn Zhang</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .play-wrapper {
-            max-width: 1020px;
-            margin: 0 auto;
-            padding: 20px 24px;
-        }
-
-        .play-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .play-header h1 {
-            font-size: 1.3rem;
-            margin: 0;
-            color: var(--color-text);
-            font-weight: 600;
-        }
-
-        .play-links {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .play-back {
-            color: var(--color-text-muted);
-            font-size: 0.85rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .play-back:hover {
-            color: var(--color-primary-hover);
-        }
-
-        .play-frame-container {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 960 / 600;
-            background: #000;
-            border-radius: var(--radius);
-            overflow: hidden;
-            border: 1px solid var(--color-border);
-        }
-
-        .play-frame-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .play-controls {
-            display: flex;
-            gap: 8px;
-            margin-top: 12px;
-            justify-content: flex-end;
-        }
-
-        .play-mobile-warning {
-            display: none;
-            background: rgba(234, 179, 8, 0.1);
-            border: 1px solid rgba(234, 179, 8, 0.25);
-            color: #fbbf24;
-            padding: 10px 14px;
-            border-radius: var(--radius-sm);
-            font-size: 0.85rem;
-            margin-bottom: 12px;
-        }
-
-        @media (max-width: 768px) {
-            .play-mobile-warning {
-                display: block;
-            }
-            .play-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-            }
-        }
-    </style>
+    <title data-i18n="t.play">Play - Shawn Zhang</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2312151d'/><path d='M23 4 14 28h-5L18 4z' fill='%23f3f5f9'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@50..100,500..800&display=swap">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-    <nav class="top-nav">
-        <a href="/" class="nav-name">Shawn Zhang <span class="nav-title">Combat Designer</span></a>
-        <div class="nav-cats">
-            <a href="/" class="nav-link">Home</a>
-            <div class="nav-cat">
-                <span class="nav-cat-label">Shipped Games</span>
-                <div class="nav-dropdown">
-                    <a href="projects/bricks-over-blocks.html">Bricks Over Blocks</a>
-                    <a href="projects/beamdown.html">Beamdown</a>
-                    <a href="projects/hampter-ball.html">Hampter Ball</a>
-                </div>
-            </div>
-            <div class="nav-cat">
-                <span class="nav-cat-label">Prototypes & Demos</span>
-                <div class="nav-dropdown">
-                    <a href="projects/greatsword.html">Greatsword Combat System</a>
-                    <a href="projects/dungeons-and-drinks.html">Dungeons & Drinks</a>
-                </div>
-            </div>
+    <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
+    <nav class="top-nav" aria-label="Main" data-i18n-aria-label="aria.nav">
+        <a href="./" class="nav-name"><span data-i18n="page.name">Shawn Zhang</span><span class="nav-title" data-i18n="nav.title">Technical Designer</span></a>
+        <div class="nav-links">
+            <a href="./#work" aria-current="true" data-i18n="nav.work">Work</a>
+            <a href="contact.html" data-i18n="nav.contact">Contact</a>
         </div>
-        <button class="nav-toggle" aria-label="Toggle navigation">
-            <span></span><span></span><span></span>
-        </button>
+        <button id="lang-toggle" class="lang-toggle" type="button" lang="zh-CN">中文</button>
     </nav>
 
-    <div class="play-wrapper">
-        <div class="play-header">
-            <h1 id="game-title">Loading...</h1>
-            <div class="play-links">
-                <a id="detail-link" href="/" class="play-back">&larr; Back to Details</a>
-                <a href="/" class="play-back">&larr; Home</a>
+    <main id="main" class="wrap player">
+        <h1 id="game-title" data-i18n="play.title">Play</h1>
+        <div id="player" hidden>
+            <p class="note only-small" data-i18n="play.small">This game needs a keyboard, so it plays best on a computer.</p>
+            <div class="player-frame"><iframe id="game-frame" scrolling="no" allow="fullscreen" title="Game"></iframe></div>
+            <div class="actions">
+                <button id="fullscreen" class="btn btn-primary" type="button" disabled data-i18n="play.full">Fullscreen</button>
+                <a id="detail-link" class="btn" href="./" data-i18n="more">See the design</a>
             </div>
         </div>
-
-        <div class="play-mobile-warning">
-            Unity WebGL games work best on desktop. You may experience performance issues on mobile.
+        <div id="missing" hidden>
+            <p data-i18n="play.missing">That game isn't here. This one plays in your browser:</p>
+            <div class="actions"><a class="btn btn-primary" href="play.html?game=hampter-ball">Hampter Ball</a></div>
         </div>
+    </main>
 
-        <div class="play-frame-container">
-            <iframe id="game-frame" allow="fullscreen" title="Game"></iframe>
+    <section class="wrap all-work">
+        <h2 data-i18n="all">All work</h2>
+        <ul>
+            <li><a href="projects/only-boss-fights.html"><b>Only Boss Fights</b><span data-i18n="kind.obf">2D boss rush</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="projects/combat-gym.html"><b>Combat Gym</b><span data-i18n="kind.cg">Third-person sword and magic</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="projects/beamdown.html"><b>Beamdown</b><span data-i18n="kind.bd">Boss fight and UI</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="projects/greatsword.html"><b data-i18n="gs.title">Greatsword Combat System</b><span data-i18n="kind.gs">Third-person melee system</span><i data-i18n="st.demo">Finished demo</i></a></li>
+            <li><a href="projects/incremental-blacksmith.html"><b>Incremental Blacksmith</b><span data-i18n="kind.ib">First-person forging</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="projects/project-mayhem.html"><b>Project Mayhem</b><span data-i18n="kind.pm">Top-down arena roguelite</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="projects/bricks-over-blocks.html"><b>Bricks Over Blocks</b><span data-i18n="kind.bob">Brick breaker platformer</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="projects/hampter-ball.html"><b>Hampter Ball</b><span data-i18n="kind.hb">Physics brawler</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="projects/dungeons-and-drinks.html"><b>Dungeons &amp; Drinks</b><span data-i18n="kind.dnd">Mobile roguelite and tavern tycoon</span><i data-i18n="st.course">Course project</i></a></li>
+        </ul>
+    </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <h2 data-i18n="foot.title">Want to build something together?</h2>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" href="contact.html" data-i18n="contact.me">Contact me</a>
+                <a class="btn" href="https://www.linkedin.com/in/yuxiao-zhang-dev" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
         </div>
-
-        <div class="play-controls">
-            <button class="btn btn-outline" onclick="document.getElementById('game-frame').contentWindow.document.querySelector('#unity-fullscreen-button')?.click()">
-                Fullscreen
-            </button>
-        </div>
-    </div>
-
-    <script>
-        // Mobile nav toggle
-        const toggle = document.querySelector('.nav-toggle');
-        const cats = document.querySelector('.nav-cats');
-        toggle.addEventListener('click', () => { cats.classList.toggle('open'); toggle.classList.toggle('active'); });
-        cats.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => { cats.classList.remove('open'); toggle.classList.remove('active'); }); });
-
-        const games = {
-            'hampter-ball':    { title: 'Hampter Ball',          src: 'builds/Hampter_Ball/index_HB.html',                       detail: 'projects/hampter-ball.html' },
-        };
-
-        const params = new URLSearchParams(window.location.search);
-        const gameId = params.get('game');
-        const game = games[gameId];
-
-        if (game) {
-            document.getElementById('game-title').textContent = game.title;
-            document.getElementById('game-frame').src = game.src;
-            document.getElementById('detail-link').href = game.detail;
-            document.title = game.title + ' - Shawn Zhang';
-        } else {
-            document.getElementById('game-title').textContent = 'Game not found';
-            document.querySelector('.play-frame-container').innerHTML =
-                '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#71717a;">Game not found. <a href="/" style="margin-left:8px;">Go back</a></div>';
-        }
-    </script>
+    </footer>
+    <script src="js/i18n.js?v=12"></script>
+    <script src="js/site.js?v=2"></script>
+    <script src="js/play.js?v=1"></script>
 </body>
 </html>

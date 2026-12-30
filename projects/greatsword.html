@@ -3,188 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greatsword Combat System - Shawn Zhang</title>
+    <title data-i18n="t.gs">Greatsword Combat System - Shawn Zhang</title>
     <meta name="description" content="Dark Souls-inspired greatsword combat system built in UE5 C++ with GAS. 6 attack types, HitStop feedback, Behavior Tree AI, stamina management. Built in 7 days.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23dc2626'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' fill='white' text-anchor='middle'>SZ</text></svg>">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2312151d'/><path d='M23 4 14 28h-5L18 4z' fill='%23f3f5f9'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@50..100,500..800&display=swap">
+    <link rel="stylesheet" href="../style.css?v=6">
 </head>
-<body>
-    <canvas id="combat-canvas" class="dot-grid"></canvas>
-    <nav class="top-nav">
-        <a href="../" class="nav-name">Shawn Zhang <span class="nav-title">Combat Designer</span></a>
-        <button id="lang-toggle" class="lang-toggle" title="Switch language">中文</button>
-        <div class="nav-cats">
-            <a href="../" class="nav-link" data-i18n="nav.home">Home</a>
-            <div class="nav-cat">
-                <span class="nav-cat-label" data-i18n="nav.works">Projects</span>
-                <div class="nav-dropdown">
-                    <a href="greatsword.html" data-i18n="nav.dd.greatsword">Greatsword Combat System</a>
-                    <a href="beamdown.html">Beamdown</a>
-                    <a href="bricks-over-blocks.html">Bricks Over Blocks</a>
-                    <a href="dungeons-and-drinks.html">Dungeons & Drinks</a>
-                    <a href="hampter-ball.html">Hampter Ball</a>
-                </div>
-            </div>
-            <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
+<body style="--tint:#ff6464">
+    <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
+    <nav class="top-nav" aria-label="Main" data-i18n-aria-label="aria.nav">
+        <a href="../" class="nav-name"><span data-i18n="page.name">Shawn Zhang</span><span class="nav-title" data-i18n="nav.title">Technical Designer</span></a>
+        <div class="nav-links">
+            <a href="../#work" aria-current="true" data-i18n="nav.work">Work</a>
+            <a href="../contact.html" data-i18n="nav.contact">Contact</a>
         </div>
-        <button class="nav-toggle" aria-label="Toggle navigation">
-            <span></span><span></span><span></span>
-        </button>
+        <button id="lang-toggle" class="lang-toggle" type="button" lang="zh-CN">中文</button>
     </nav>
 
-    <main class="detail-content">
-        <a href="../" class="detail-back" data-i18n="nav.back">&larr; Back to Portfolio</a>
-
-        <header class="detail-header">
-            <div class="tag-row">
-                <span class="tag tag-platform">Demo</span>
-                <span class="tag tag-engine">UE5 C++</span>
-                <span class="tag tag-engine">GAS</span>
-                <span class="tag tag-role" data-i18n="tag.solo">Solo Dev</span>
-            </div>
-            <h1>Greatsword Combat System</h1>
+    <header class="hero" style="--at:50% 50%">
+        <div class="hero-media"><video muted loop playsinline preload="none" poster="../Images/web/gs-showcase.webp" data-src="../Images/web/gs-showcase.mp4" width="1280" height="720"></video></div>
+        <div class="wrap">
+            <p class="status done"><i></i><span data-i18n="st.demo">Finished demo</span></p>
+            <h1 data-i18n="gs.title">Greatsword Combat System</h1>
             <p data-i18n="gs.detail.desc">A third-person melee combat system centered around a greatsword. Design references: Dark Souls stamina management + Monster Hunter charge attack commitment + Elden Ring guard counter. Core experience: every swing carries weight and decision cost — each attack is a risk investment.</p>
-        </header>
+        </div>
+    </header>
 
-        <!-- Overview Video -->
-        <section class="detail-section">
-            <div class="detail-media">
-                <video autoplay loop muted playsinline><source src="../Images/gs-showcase.mp4" type="video/mp4"></video>
-            </div>
-        </section>
-
-        <!-- Stats -->
-        <section class="detail-section">
-            <div class="stat-grid">
-                <div class="stat-item">
-                    <span class="stat-value">UE5 C++</span>
-                    <span class="stat-label">Engine</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value" data-i18n="gs.detail.time.val">7 Days</span>
-                    <span class="stat-label" data-i18n="gs.detail.time.label">Timeline</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value" data-i18n="gs.detail.role.val">Solo</span>
-                    <span class="stat-label" data-i18n="gs.detail.role.label">Design + Code + AI + HUD</span>
-                </div>
-            </div>
-        </section>
+    <main id="main" class="detail-content">
+            <dl class="facts">
+                <div><dt data-i18n="fact.role">Role</dt><dd data-i18n="greatsword.role">Design, code, AI and HUD</dd></div>
+                <div><dt data-i18n="fact.team">Team</dt><dd data-i18n="greatsword.team">Solo</dd></div>
+                <div><dt data-i18n="fact.time">Time</dt><dd data-i18n="greatsword.time">7 days</dd></div>
+                <div><dt data-i18n="fact.engine">Engine</dt><dd>Unreal Engine 5 C++, GAS</dd></div>
+            </dl>
 
         <!-- Design Goal -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.goal">Design Goal</h2>
+            <div class="body">
             <p data-i18n="gs.detail.goal.p">Build a greatsword-centric third-person combat system where every attack feels heavy and deliberate. The combat loop is designed around stamina as a shared resource — players must constantly weigh "one more swing" against "saving enough to dodge."</p>
-            <div class="detail-callout">
+            <div class="callout">
                 <p data-i18n="gs.detail.goal.pillars">Design Pillars: Weight &amp; Impact / Risk-Reward Stamina Economy / Defensive-to-Offensive Transitions / Animation Cancel Skill Expression / Readable Enemy Reactions</p>
+            </div>
             </div>
         </section>
 
         <!-- Attack System -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.attacks">Attack System — 6 Types</h2>
+            <div class="body">
             <p data-i18n="gs.detail.attacks.intro">Six attack types cover different combat scenarios, differentiated by stamina cost and enemy reaction type:</p>
 
-            <div class="attack-grid">
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/gs-light.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="gs.detail.light">Light Attack</h3>
+            <div class="media-grid">
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-light.webp" data-src="../Images/web/gs-light.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="gs.detail.light">Light Attack</h3>
                         <p data-i18n="gs.detail.light.p">Combo chain with lowest stamina cost (10). Fast startup, triggers Stagger. The safe, sustained damage option for maintaining offensive pressure.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/gs-heavy.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="gs.detail.heavy">Heavy Attack</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-heavy.webp" data-src="../Images/web/gs-heavy.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="gs.detail.heavy">Heavy Attack</h3>
                         <p data-i18n="gs.detail.heavy.p">High damage punish (stamina cost 25). Triggers Stagger. Designed as the primary reward for reading enemy openings — higher investment, higher payoff than light attacks.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/gs-jump.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="gs.detail.jump">Jump Attack</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-jump.webp" data-src="../Images/web/gs-jump.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="gs.detail.jump">Jump Attack</h3>
                         <p data-i18n="gs.detail.jump.p">Aerial attack with light/heavy variants. Adds vertical combat options and serves as a follow-up from jump dodges, enriching spatial combat layers.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/gs-shield.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="gs.detail.shield">Shield Attack</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-shield.webp" data-src="../Images/web/gs-shield.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="gs.detail.shield">Shield Attack</h3>
                         <p data-i18n="gs.detail.shield.p">Attack from guard stance (stamina cost 30). Triggers Knockback. Inspired by Elden Ring's guard counter — a direct defense-to-offense transition without needing to drop guard first.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/gs-charge.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="gs.detail.charge">Charge Attack</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-charge.webp" data-src="../Images/web/gs-charge.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="gs.detail.charge">Charge Attack</h3>
                         <p data-i18n="gs.detail.charge.p">Highest risk, highest reward (stamina cost 35). Locked in place during charge — no movement or dodge. Triggers Knockback on hit. Inspired by Monster Hunter greatsword's true charged slash philosophy.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/gs-roll.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="gs.detail.roll">Roll Attack</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-roll.webp" data-src="../Images/web/gs-roll.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="gs.detail.roll">Roll Attack</h3>
                         <p data-i18n="gs.detail.roll.p">Special attack triggered after a roll. Same damage as light attack, triggers Stagger. Provides a seamless dodge-to-offense transition, keeping combat flow uninterrupted.</p>
-                    </div>
                 </div>
+            </div>
             </div>
         </section>
 
         <!-- Roll & Animation Cancel -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.cancel">Roll &amp; Animation Cancel</h2>
-            <div class="detail-row">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/gs-cancel.mp4" type="video/mp4"></video>
-                </div>
+            <div class="body">
+            <div class="split">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-cancel.webp" data-src="../Images/web/gs-cancel.mp4" width="1280" height="720"></video></div></figure>
                 <div>
                     <p data-i18n="gs.detail.cancel.p">Roll input overrides all attack recovery frames, enabling animation canceling. Skilled players can chain Attack → Roll Cancel → Roll Attack → Attack for burst damage far exceeding normal combos.</p>
-                    <div class="detail-callout">
+                    <div class="callout">
                         <p data-i18n="gs.detail.cancel.callout">The deliberate trade-off: rolls cost 20 stamina on top of attack costs, so this cancel loop drains stamina extremely fast. Players must balance burst damage output against keeping enough stamina to escape when the enemy retaliates. Greedy play is powerful but punished hard.</p>
                     </div>
                 </div>
+            </div>
             </div>
         </section>
 
         <!-- Weapon Stance -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.stance">Weapon Stance (1H / 2H)</h2>
+            <div class="body">
             <p data-i18n="gs.detail.stance.p">Players can switch between one-handed (1H) and two-handed (2H) weapon stances. Each stance has its own independent animation set, providing visual variety across the same attack types.</p>
-            <div class="detail-media-grid">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/gs-2h-light.mp4" type="video/mp4"></video>
-                </div>
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/gs-2h-heavy.mp4" type="video/mp4"></video>
-                </div>
+            <div class="media-grid">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-2h-light.webp" data-src="../Images/web/gs-2h-light.mp4" width="1280" height="720"></video></div></figure>
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-2h-heavy.webp" data-src="../Images/web/gs-2h-heavy.mp4" width="1280" height="720"></video></div></figure>
+            </div>
             </div>
         </section>
 
         <!-- HitStop -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.hitstop">Hit Feedback — HitStop System</h2>
-            <div class="detail-row">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/gs-hitstop.mp4" type="video/mp4"></video>
-                </div>
+            <div class="body">
+            <div class="split">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-hitstop.webp" data-src="../Images/web/gs-hitstop.mp4" width="1280" height="720"></video></div></figure>
                 <div>
                     <p data-i18n="gs.detail.hitstop.p">Hit feedback is the core "feel" layer of the combat system.</p>
                     <ul>
@@ -193,11 +138,13 @@
                     </ul>
                 </div>
             </div>
+            </div>
         </section>
 
         <!-- Stamina System -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.stamina">Stamina System</h2>
+            <div class="body">
             <p data-i18n="gs.detail.stamina.p">Dark Souls-style stamina gating: at 0 stamina all attacks and rolls are locked, but any stamina above 0 allows action (even if it bottoms out after). This creates the classic Souls trade-off — always deciding between "one more hit" and "save enough to survive."</p>
 
             <div class="stat-grid">
@@ -213,8 +160,6 @@
                     <span class="stat-value">25</span>
                     <span class="stat-label" data-i18n="gs.detail.sta.heavy">Heavy Attack</span>
                 </div>
-            </div>
-            <div class="stat-grid">
                 <div class="stat-item">
                     <span class="stat-value">30</span>
                     <span class="stat-label" data-i18n="gs.detail.sta.shield">Shield Attack</span>
@@ -224,24 +169,24 @@
                     <span class="stat-label" data-i18n="gs.detail.sta.charge">Charge Attack</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-value">15/s</span>
+                    <span class="stat-value" data-i18n="u.15">15/s</span>
                     <span class="stat-label" data-i18n="gs.detail.sta.sprint">Sprint</span>
                 </div>
             </div>
 
-            <div class="detail-callout">
+            <div class="callout">
                 <p data-i18n="gs.detail.stamina.callout">Recovery: 2-second delay after last stamina-consuming action, then regenerates at 30/sec. Timer resets on any attack, roll, or sprint — no passive regen during offense.</p>
+            </div>
             </div>
         </section>
 
         <!-- Enemy AI -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.ai">Enemy AI &amp; Reaction System</h2>
+            <div class="body">
 
-            <div class="detail-row">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/gs-ai-bt.mp4" type="video/mp4"></video>
-                </div>
+            <div class="split">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-ai-bt.webp" data-src="../Images/web/gs-ai-bt.mp4" width="1280" height="720"></video></div></figure>
                 <div>
                     <h3 data-i18n="gs.detail.ai.bt">Behavior Tree AI</h3>
                     <p data-i18n="gs.detail.ai.bt.p">Enemy AI driven by UE5 Behavior Tree. BTService runs sphere detection every 0.25s, locking onto the player and updating distance. Attack decisions: 30% chance of heavy attack animation, otherwise normal attack. Faces target before playing Montage. Interrupted on stagger or death.</p>
@@ -254,20 +199,18 @@
                 <li data-i18n="gs.detail.ai.tag.stagger"><strong>Stagger</strong> (hit stun + Montage) — triggered by Light, Heavy, Jump, Roll attacks</li>
                 <li data-i18n="gs.detail.ai.tag.kb"><strong>Knockback</strong> (Montage + LaunchCharacter) — triggered by Shield Attack, Charge Attack</li>
             </ul>
-            <div class="detail-media-grid">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/gs-stagger.mp4" type="video/mp4"></video>
-                </div>
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/gs-die.mp4" type="video/mp4"></video>
-                </div>
+            <div class="media-grid">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-stagger.webp" data-src="../Images/web/gs-stagger.mp4" width="1280" height="720"></video></div></figure>
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/gs-die.webp" data-src="../Images/web/gs-die.mp4" width="1280" height="720"></video></div></figure>
             </div>
             <p data-i18n="gs.detail.ai.tag.adv">Advantage: reaction types are configured in GE blueprint Tags — adding new attacks or adjusting reactions only requires data asset changes, no C++ modifications.</p>
+            </div>
         </section>
 
         <!-- Technical Architecture -->
         <section class="detail-section">
             <h2 data-i18n="gs.detail.tech">Technical Architecture</h2>
+            <div class="body">
             <ul>
                 <li data-i18n="gs.detail.tech.engine"><strong>Engine:</strong> UE5 C++ + Blueprint</li>
                 <li data-i18n="gs.detail.tech.gas"><strong>Combat Framework:</strong> Gameplay Ability System (ASC mounted on PlayerState for multiplayer persistence)</li>
@@ -276,17 +219,39 @@
                 <li data-i18n="gs.detail.tech.anim"><strong>Animation:</strong> AnimBP state machine (Idle/Walk, JumpStart, Fall, Land) + GameplayTag-driven state switching</li>
                 <li data-i18n="gs.detail.tech.hud"><strong>HUD:</strong> C++-driven health/stamina UI</li>
             </ul>
+            </div>
         </section>
 
     </main>
 
-    <script>
-        const toggle = document.querySelector('.nav-toggle');
-        const cats = document.querySelector('.nav-cats');
-        toggle.addEventListener('click', () => { cats.classList.toggle('open'); toggle.classList.toggle('active'); });
-        cats.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => { cats.classList.remove('open'); toggle.classList.remove('active'); }); });
-    </script>
-    <script src="../js/combat-vfx.js"></script>
-    <script src="../js/i18n.js?v=6"></script>
+    <a class="next" href="bricks-over-blocks.html"><img src="../Images/stage/bob.webp" alt="" loading="lazy"><div class="wrap"><span data-i18n="next">Next project</span><strong>Bricks Over Blocks</strong></div></a>
+    <section class="wrap all-work">
+        <h2 data-i18n="all">All work</h2>
+        <ul>
+            <li><a href="../projects/only-boss-fights.html"><b>Only Boss Fights</b><span data-i18n="kind.obf">2D boss rush</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/combat-gym.html"><b>Combat Gym</b><span data-i18n="kind.cg">Third-person sword and magic</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/beamdown.html"><b>Beamdown</b><span data-i18n="kind.bd">Boss fight and UI</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/greatsword.html" aria-current="page"><b data-i18n="gs.title">Greatsword Combat System</b><span data-i18n="kind.gs">Third-person melee system</span><i data-i18n="here">You are here</i></a></li>
+            <li><a href="../projects/incremental-blacksmith.html"><b>Incremental Blacksmith</b><span data-i18n="kind.ib">First-person forging</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/project-mayhem.html"><b>Project Mayhem</b><span data-i18n="kind.pm">Top-down arena roguelite</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/bricks-over-blocks.html"><b>Bricks Over Blocks</b><span data-i18n="kind.bob">Brick breaker platformer</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/hampter-ball.html"><b>Hampter Ball</b><span data-i18n="kind.hb">Physics brawler</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/dungeons-and-drinks.html"><b>Dungeons &amp; Drinks</b><span data-i18n="kind.dnd">Mobile roguelite and tavern tycoon</span><i data-i18n="st.course">Course project</i></a></li>
+        </ul>
+    </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <h2 data-i18n="foot.title">Want to build something together?</h2>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" href="../contact.html" data-i18n="contact.me">Contact me</a>
+                <a class="btn" href="https://www.linkedin.com/in/yuxiao-zhang-dev" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js?v=12"></script>
+    <script src="../js/site.js?v=2"></script>
 </body>
 </html>

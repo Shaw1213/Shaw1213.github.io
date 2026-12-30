@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="t.combat-gym">Combat Gym - Shawn Zhang</title>
+    <meta name="description" content="A third-person sword and magic game in Unreal Engine 5: four bosses, five elements that react to each other, and a practice room for all of it.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2312151d'/><path d='M23 4 14 28h-5L18 4z' fill='%23f3f5f9'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@50..100,500..800&display=swap">
+    <link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body style="--tint:#ff7a45">
+    <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
+    <nav class="top-nav" aria-label="Main" data-i18n-aria-label="aria.nav">
+        <a href="../" class="nav-name"><span data-i18n="page.name">Shawn Zhang</span><span class="nav-title" data-i18n="nav.title">Technical Designer</span></a>
+        <div class="nav-links">
+            <a href="../#work" aria-current="true" data-i18n="nav.work">Work</a>
+            <a href="../contact.html" data-i18n="nav.contact">Contact</a>
+        </div>
+        <button id="lang-toggle" class="lang-toggle" type="button" lang="zh-CN">中文</button>
+    </nav>
+    <header class="hero" style="--at:50% 50%">
+        <div class="hero-media"><img src="../Images/stage/cg.webp" alt=""></div>
+        <div class="wrap">
+            <p class="status wip"><i></i><span data-i18n="wip.status">In progress</span></p>
+            <h1>Combat Gym</h1>
+            <p data-i18n="cg.d.intro">A third-person fight with a sword in one hand and five magics in the other. Four bosses guard four rooms, and a practice room lets you fight any of them again right away.</p>
+            <p class="note" data-i18n="cg.d.pic">Arena render with a stand-in boss. Every picture below is from the running game</p>
+        </div>
+    </header>
+
+    <main id="main" class="detail-content">
+            <dl class="facts">
+                <div><dt data-i18n="fact.role">Role</dt><dd data-i18n="combat-gym.role">Design, direction and playtesting</dd></div>
+                <div><dt data-i18n="fact.team">Team</dt><dd data-i18n="combat-gym.team">Solo, with AI coding agents</dd></div>
+                <div><dt data-i18n="fact.time">Time</dt><dd data-i18n="combat-gym.time">Since December 2026</dd></div>
+                <div><dt data-i18n="fact.engine">Engine</dt><dd>Unreal Engine 5 C++</dd></div>
+            </dl>
+
+        <section class="detail-section numbers">
+            <div class="stat-grid"><div class="stat-item"><span class="stat-value">4</span><span class="stat-label" data-i18n="cg.d.s1">Bosses, each with a second phase</span></div><div class="stat-item"><span class="stat-value">5</span><span class="stat-label" data-i18n="cg.d.s2">Magics: arcane, fire, water, wind, ice</span></div><div class="stat-item"><span class="stat-value" data-i18n="u.02">0.2 s</span><span class="stat-label" data-i18n="cg.d.s3">Parry window</span></div></div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="cg.d.boss">Four rooms, four questions</h2>
+            <div class="body">
+            <ul><li data-i18n="cg.d.b1"><strong>The Warden, The Gate:</strong> leaps across the room and stamps when you stand too close. He teaches distance.</li><li data-i18n="cg.d.b2"><strong>The Gravelord, The Barrow:</strong> climbs out of the floor and calls up the dead around you. He teaches crowds.</li><li data-i18n="cg.d.b3"><strong>The Archmage, The Spire:</strong> keeps away behind bolts, fireballs and wind blades, and blinks across the room when you reach her. She teaches the chase.</li><li data-i18n="cg.d.b4"><strong>The Ember Knight, The Furnace:</strong> his sword sets you alight. At half health he drops his guard, and every swing leaves fire on the floor. He tests everything.</li></ul>
+            <figure class="media"><div class="frame"><img src="../Images/stage/cg-furnace.webp" alt="The Ember Knight raising his burning sword in the Furnace" data-i18n-alt="alt.combat-gym.1" width="1600" height="900" loading="lazy"></div><figcaption data-i18n="cg.d.p1">The Ember Knight in the Furnace</figcaption></figure>
+            <figure class="media"><div class="frame"><img src="../Images/stage/cg-telegraph.webp" alt="A glowing circle on the floor around the player as the Ember Knight leaps" data-i18n-alt="alt.combat-gym.2" width="1600" height="900" loading="lazy"></div><figcaption data-i18n="cg.d.p2">A leap is announced on the floor before it lands. The ring is the portal the player just came through</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="cg.d.el">The room fights too</h2>
+            <div class="body">
+            <p data-i18n="cg.d.el.p">Every element leaves something behind that another can use, for you and against you.</p>
+            <ul><li data-i18n="cg.d.e1"><strong>Water</strong> carries arcane from body to body, and turns to steam when fire meets it.</li><li data-i18n="cg.d.e2"><strong>Wind</strong> dries a wet body at once, and a tornado picks up the fire or water it crosses.</li><li data-i18n="cg.d.e3"><strong>Ice</strong> freezes on the third chill, or the first if the target is wet. The next blow shatters it for double damage.</li><li data-i18n="cg.d.e4"><strong>Powder kegs</strong> can be carried, thrown and lit by any fire.</li></ul>
+            <div class="callout"><p data-i18n="cg.d.e5">The Ember Knight plays by the same rules. Water puts his sword out, and when he burns he runs for the pools in his own room.</p></div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="cg.d.par">A parry you have to mean</h2>
+            <div class="body">
+            <p data-i18n="cg.d.par.p">A blow caught within 0.2 s of the press is parried. It costs nothing, throws the enemy off balance, and holds both fighters still for 0.14 s so you feel it. Press again within half a second and it is only a block, which costs stamina. Mashing never pays.</p>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="cg.d.turn">Groups that take turns</h2>
+            <div class="body">
+            <p data-i18n="cg.d.turn.p">Fighting several enemies should be hard to win and easy to read, so they share one set of rules.</p>
+            <ul><li data-i18n="cg.d.t1">At most two come at you at once. The rest wait in a ring.</li><li data-i18n="cg.d.t2">No blow starts while another is on its way, nor for 0.8 s after it.</li><li data-i18n="cg.d.t3">Enemies you can see go first. One behind you waits longer.</li><li data-i18n="cg.d.t4">When you are knocked down, you get 0.9 s of peace after you stand.</li></ul>
+            <figure class="media"><div class="frame"><img src="../Images/stage/cg-barrow.webp" alt="The player surrounded by the raised dead in the Barrow" data-i18n-alt="alt.combat-gym.3" width="1600" height="900" loading="lazy"></div><figcaption data-i18n="cg.d.p3">The Barrow. Enemy bodies are placeholders</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="cg.d.prac">Practice without the walk back</h2>
+            <div class="body">
+            <p data-i18n="cg.d.prac.p">Four stones hold the four weapons. Touch one and that boss wakes. Win or lose, you can start again in the same room.</p>
+            <figure class="media"><div class="frame"><img src="../Images/stage/cg-practice.webp" alt="The practice room with four boss weapons standing on their stones" data-i18n-alt="alt.combat-gym.4" width="1600" height="900" loading="lazy"></div></figure>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="cg.d.next">What comes next</h2>
+            <div class="body">
+            <ul><li data-i18n="cg.d.n2">Finished bodies for the Warden, the Gravelord and the Archmage</li><li data-i18n="cg.d.n3">A place to change outfits</li></ul>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="cg.d.made">How it is made</h2>
+            <div class="body">
+            <p data-i18n="cg.d.made.p">I design, direct and playtest the game. AI coding agents write most of the code, and most of the models were made with AI tools under my direction.</p>
+            </div>
+        </section>
+    </main>
+
+    <a class="next" href="incremental-blacksmith.html"><img src="../Images/stage/ib.webp" alt="" loading="lazy"><div class="wrap"><span data-i18n="next">Next project</span><strong>Incremental Blacksmith</strong></div></a>
+    <section class="wrap all-work">
+        <h2 data-i18n="all">All work</h2>
+        <ul>
+            <li><a href="../projects/only-boss-fights.html"><b>Only Boss Fights</b><span data-i18n="kind.obf">2D boss rush</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/combat-gym.html" aria-current="page"><b>Combat Gym</b><span data-i18n="kind.cg">Third-person sword and magic</span><i data-i18n="here">You are here</i></a></li>
+            <li><a href="../projects/beamdown.html"><b>Beamdown</b><span data-i18n="kind.bd">Boss fight and UI</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/greatsword.html"><b data-i18n="gs.title">Greatsword Combat System</b><span data-i18n="kind.gs">Third-person melee system</span><i data-i18n="st.demo">Finished demo</i></a></li>
+            <li><a href="../projects/incremental-blacksmith.html"><b>Incremental Blacksmith</b><span data-i18n="kind.ib">First-person forging</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/project-mayhem.html"><b>Project Mayhem</b><span data-i18n="kind.pm">Top-down arena roguelite</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/bricks-over-blocks.html"><b>Bricks Over Blocks</b><span data-i18n="kind.bob">Brick breaker platformer</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/hampter-ball.html"><b>Hampter Ball</b><span data-i18n="kind.hb">Physics brawler</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/dungeons-and-drinks.html"><b>Dungeons &amp; Drinks</b><span data-i18n="kind.dnd">Mobile roguelite and tavern tycoon</span><i data-i18n="st.course">Course project</i></a></li>
+        </ul>
+    </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <h2 data-i18n="foot.title">Want to build something together?</h2>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" href="../contact.html" data-i18n="contact.me">Contact me</a>
+                <a class="btn" href="https://www.linkedin.com/in/yuxiao-zhang-dev" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js?v=12"></script>
+    <script src="../js/site.js?v=2"></script>
+</body>
+</html>

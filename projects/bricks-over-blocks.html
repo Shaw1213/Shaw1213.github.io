@@ -3,115 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bricks Over Blocks - Shawn Zhang</title>
-    <meta name="description" content="Shawn Zhang - Combat Designer portfolio. Shipped 2 Steam titles. Specialized in melee combat systems and gameplay design.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23dc2626'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' fill='white' text-anchor='middle'>SZ</text></svg>">
-    <link rel="stylesheet" href="../style.css">
+    <title data-i18n="t.bricks-over-blocks">Bricks Over Blocks - Shawn Zhang</title>
+    <meta name="description" content="Shawn Zhang - Technical Designer portfolio. Two games on Steam, plus game systems, tools and AI agent workflows.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2312151d'/><path d='M23 4 14 28h-5L18 4z' fill='%23f3f5f9'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@50..100,500..800&display=swap">
+    <link rel="stylesheet" href="../style.css?v=6">
 </head>
-<body>
-    <canvas id="combat-canvas" class="dot-grid"></canvas>
-    <nav class="top-nav">
-        <a href="../" class="nav-name">Shawn Zhang <span class="nav-title">Combat Designer</span></a>
-        <button id="lang-toggle" class="lang-toggle" title="Switch language">中文</button>
-        <div class="nav-cats">
-            <a href="../" class="nav-link" data-i18n="nav.home">Home</a>
-            <div class="nav-cat">
-                <span class="nav-cat-label" data-i18n="nav.works">Projects</span>
-                <div class="nav-dropdown">
-                    <a href="greatsword.html" data-i18n="nav.dd.greatsword">Greatsword Combat System</a>
-                    <a href="beamdown.html">Beamdown</a>
-                    <a href="bricks-over-blocks.html">Bricks Over Blocks</a>
-                    <a href="dungeons-and-drinks.html">Dungeons & Drinks</a>
-                    <a href="hampter-ball.html">Hampter Ball</a>
-                </div>
-            </div>
-            <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
+<body style="--tint:#ffd04a">
+    <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
+    <nav class="top-nav" aria-label="Main" data-i18n-aria-label="aria.nav">
+        <a href="../" class="nav-name"><span data-i18n="page.name">Shawn Zhang</span><span class="nav-title" data-i18n="nav.title">Technical Designer</span></a>
+        <div class="nav-links">
+            <a href="../#work" aria-current="true" data-i18n="nav.work">Work</a>
+            <a href="../contact.html" data-i18n="nav.contact">Contact</a>
         </div>
-        <button class="nav-toggle" aria-label="Toggle navigation">
-            <span></span><span></span><span></span>
-        </button>
+        <button id="lang-toggle" class="lang-toggle" type="button" lang="zh-CN">中文</button>
     </nav>
 
-    <main class="detail-content">
-        <a href="../" class="detail-back" data-i18n="nav.back">&larr; Back to Portfolio</a>
-
-        <header class="detail-header">
-            <div class="tag-row">
-                <span class="tag tag-platform">Steam</span>
-                <span class="tag tag-engine">UE5 Blueprint</span>
-                <span class="tag tag-role" data-i18n="tag.engdes">Engineer / Designer</span>
-            </div>
+    <header class="hero" style="--at:50% 60%">
+        <div class="hero-media"><video muted loop playsinline preload="none" poster="../Images/web/bob-gameplay2.webp" data-src="../Images/web/bob-gameplay2.mp4" width="1038" height="746"></video></div>
+        <div class="wrap">
+            <p class="status done"><i></i><span data-i18n="st.steam">On Steam</span></p>
             <h1>Bricks Over Blocks</h1>
             <p data-i18n="bob.detail.desc">IGDA SLC Game of the Year (2025). Zero to Steam in 4 months with an 8-person team at WalterNet Games.</p>
-            <div class="detail-actions">
-                <a href="https://store.steampowered.com/app/3300510/Bricks_Over_Blocks/" class="btn btn-primary" target="_blank">Steam Page</a>
+            <div class="actions">
+                <a href="https://store.steampowered.com/app/3300510/Bricks_Over_Blocks/" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="link.steam">Steam page</a>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <section class="detail-section">
-            <div class="detail-media">
-                <img src="../Images/bob-title.png" alt="Bricks Over Blocks">
-            </div>
-        </section>
-
-        <section class="detail-section">
-            <div class="stat-grid">
-                <div class="stat-item">
-                    <span class="stat-value">UE5</span>
-                    <span class="stat-label">Blueprint</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value">8</span>
-                    <span class="stat-label" data-i18n="bob.detail.team.label">Team Members</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value" data-i18n="bob.detail.duration.val">4 Months</span>
-                    <span class="stat-label" data-i18n="bob.detail.duration.label">Development</span>
-                </div>
-            </div>
-        </section>
+    <main id="main" class="detail-content">
+            <dl class="facts">
+                <div><dt data-i18n="fact.role">Role</dt><dd data-i18n="bricks-over-blocks.role">Engineer and designer</dd></div>
+                <div><dt data-i18n="fact.team">Team</dt><dd data-i18n="bricks-over-blocks.team">8 people</dd></div>
+                <div><dt data-i18n="fact.time">Time</dt><dd data-i18n="bricks-over-blocks.time">4 months</dd></div>
+                <div><dt data-i18n="fact.engine">Engine</dt><dd data-i18n="bob.engine">Unreal Engine 5 Blueprint</dd></div>
+            </dl>
 
         <section class="detail-section">
             <h2 data-i18n="bob.detail.contrib">My Contributions</h2>
+            <div class="body">
             <ul>
                 <li data-i18n="bob.detail.c1"><strong>Designed & Implemented Power-ups:</strong> Created 3 unique power-up mechanics to drive gameplay variety.</li>
                 <li data-i18n="bob.detail.c2"><strong>Core Systems Engineering:</strong> Co-developed the scoring system and Game State lifecycle management.</li>
                 <li data-i18n="bob.detail.c3"><strong>Asset Pipeline:</strong> Collaborated with Artists to integrate 3D assets and animations into the engine.</li>
                 <li data-i18n="bob.detail.c4"><strong>UI Ownership:</strong> Designed and implemented the full HUD and Menu interface widgets.</li>
             </ul>
+            </div>
         </section>
 
         <section class="detail-section">
             <h2 data-i18n="bob.detail.gameplay">Core Gameplay Design</h2>
+            <div class="body">
             <p data-i18n="bob.detail.gameplay.p1">Bricks Over Blocks is an action-breakout game that fuses classic brick breaker with side-scrolling platformer controls. We redesigned the traditional fixed 1D paddle into a freely movable, jumping physics character with a bounce pad on its head. This expands the player's control from simple left-right movement to full 2D space, shifting the experience from "breakout" to "action game."</p>
             <p data-i18n="bob.detail.gameplay.p2">The core design tension comes from the ball trajectory being both an offensive tool and a defensive risk. Players guide the ball by moving when they catch it, aiming upward to destroy bricks. But the ball also shatters the floor bricks beneath the player — below the floor is lava, and falling means losing a life. Once floor bricks are destroyed they don't regenerate, so the player's safe space shrinks as the game progresses, error tolerance steadily decreases, creating ever-escalating tension.</p>
-            <div class="detail-media">
-                <video autoplay loop muted playsinline><source src="../Images/bob-gameplay2.mp4" type="video/mp4"></video>
-            </div>
-            <div class="detail-callout">
+            <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bob-gameplay2.webp" data-src="../Images/web/bob-gameplay2.mp4" width="1038" height="746"></video></div></figure>
+            <div class="callout">
                 <p data-i18n="bob.detail.gameplay.p3">Skilled players can simultaneously attack and protect themselves through precise ball catches, while average players are forced to choose between "clearing bricks above" and "preserving the floor below" — this forms the core strategic trade-off of the game.</p>
+            </div>
             </div>
         </section>
 
         <section class="detail-section">
             <h2 data-i18n="bob.detail.paddle">Life-Paddle Link Mechanic</h2>
+            <div class="body">
             <p data-i18n="bob.detail.paddle.p1">I designed a risk-reward mechanic that binds the life system to player control ability: when a player gains an extra life by breaking a special brick that randomly appears in the level, the bounce pad on the character's head doubles in length, significantly increasing catch tolerance. But when the player makes a mistake and loses that extra life, the pad shrinks back to its original size.</p>
-            <div class="detail-media">
-                <video autoplay loop muted playsinline><source src="../Images/bob-paddle.mp4" type="video/mp4"></video>
-            </div>
-            <div class="detail-callout">
+            <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bob-paddle.webp" data-src="../Images/web/bob-paddle.mp4" width="1280" height="778"></video></div></figure>
+            <div class="callout">
                 <p data-i18n="bob.detail.paddle.p2">This means a single mistake causes double punishment — losing both a life and the control advantage. This design gives players a clear sense of safety while holding the buff, and the drop-off when losing it amplifies tension and regret, creating a pronounced emotional rhythm throughout gameplay.</p>
+            </div>
             </div>
         </section>
     </main>
 
-    <script>
-        const toggle = document.querySelector('.nav-toggle');
-        const cats = document.querySelector('.nav-cats');
-        toggle.addEventListener('click', () => { cats.classList.toggle('open'); toggle.classList.toggle('active'); });
-        cats.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => { cats.classList.remove('open'); toggle.classList.remove('active'); }); });
-    </script>
-    <script src="../js/combat-vfx.js"></script>
-    <script src="../js/i18n.js?v=6"></script>
+    <a class="next" href="hampter-ball.html"><img src="../Images/stage/hb.webp" alt="" loading="lazy"><div class="wrap"><span data-i18n="next">Next project</span><strong>Hampter Ball</strong></div></a>
+    <section class="wrap all-work">
+        <h2 data-i18n="all">All work</h2>
+        <ul>
+            <li><a href="../projects/only-boss-fights.html"><b>Only Boss Fights</b><span data-i18n="kind.obf">2D boss rush</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/combat-gym.html"><b>Combat Gym</b><span data-i18n="kind.cg">Third-person sword and magic</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/beamdown.html"><b>Beamdown</b><span data-i18n="kind.bd">Boss fight and UI</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/greatsword.html"><b data-i18n="gs.title">Greatsword Combat System</b><span data-i18n="kind.gs">Third-person melee system</span><i data-i18n="st.demo">Finished demo</i></a></li>
+            <li><a href="../projects/incremental-blacksmith.html"><b>Incremental Blacksmith</b><span data-i18n="kind.ib">First-person forging</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/project-mayhem.html"><b>Project Mayhem</b><span data-i18n="kind.pm">Top-down arena roguelite</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/bricks-over-blocks.html" aria-current="page"><b>Bricks Over Blocks</b><span data-i18n="kind.bob">Brick breaker platformer</span><i data-i18n="here">You are here</i></a></li>
+            <li><a href="../projects/hampter-ball.html"><b>Hampter Ball</b><span data-i18n="kind.hb">Physics brawler</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/dungeons-and-drinks.html"><b>Dungeons &amp; Drinks</b><span data-i18n="kind.dnd">Mobile roguelite and tavern tycoon</span><i data-i18n="st.course">Course project</i></a></li>
+        </ul>
+    </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <h2 data-i18n="foot.title">Want to build something together?</h2>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" href="../contact.html" data-i18n="contact.me">Contact me</a>
+                <a class="btn" href="https://www.linkedin.com/in/yuxiao-zhang-dev" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js?v=12"></script>
+    <script src="../js/site.js?v=2"></script>
 </body>
 </html>

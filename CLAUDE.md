@@ -1,80 +1,53 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Project Overview
+## Overview
 
-GitHub Pages portfolio site for Shawn Zhang (yuxiaozhang.com via CNAME) showcasing game development projects. Static HTML/CSS/JS — no build step, no framework. Target audience: game industry HRs in both US and China.
+Portfolio site for Shawn Zhang (yuxiaozhang.com via CNAME). Static HTML, CSS and JavaScript: no build step, no framework. Shawn presents as a technical designer: game systems, tools and AI agent workflows, with combat as one part. No single audience, in the US and China, so every page works in English and Chinese.
 
-## Development
+## Run and publish
 
-No build commands. Serve locally for testing:
+`python -m http.server 8000`, then open http://localhost:8000.
 
-```bash
-python -m http.server 8000
-# or
-npx serve
-```
+Pushing to `main` publishes: GitHub Pages serves the repository root. Browsers keep JS and CSS for 10 minutes, and Cloudflare keeps 3D files (glb, gltf, ktx2, hdr) for a day. So when `style.css` or anything in `js/` changes, raise its `?v=` number in every HTML file that loads it. Give a changed 3D file a new name or `?v=` too.
 
-## Deployment
+`content/` is ignored by git and never published. Anything a page uses must live in `Images/`.
 
-Push to `main` branch — GitHub Pages deploys automatically from repository root.
+## Pages
 
-**CRITICAL: `.gitignore` excludes `content/` — files in `content/` are NOT deployed.** All media assets referenced in HTML must live in `Images/`, never `content/`. The `content/` folder is local-only workspace.
+- `index.html`: the stage (pick a game), the intro, all work, games in progress, DevBoard, RoTracker, finished work. RoTracker is a separate site at roblox.yuxiaozhang.com.
+- `projects/*.html`: one page per game. Numbers on the pages for games in progress come from their source code on 2026-12-28. The games change often, so recheck them there.
+- `play.html?game=<slug>` with `js/play.js`: runs a Unity WebGL build from `builds/`. Don't edit the builds.
+- `contact.html` with `js/contact.js`: a form that posts to `/api/contact`, a Cloudflare Worker kept outside this repository. Never put an email address in this repository: it is public.
+- `404.html`: GitHub Pages shows it for any missing address, so its paths start with `/`.
 
-**CRITICAL: Cache busting.** Cloudflare CDN caches JS/CSS with `max-age=14400` (4 hours). When updating `i18n.js` or any JS/CSS file with new content, bump the cache-bust query param on ALL `<script>`/`<link>` tags that reference it (e.g. `i18n.js?v=2` → `i18n.js?v=3`). This must be done across ALL HTML files that load the file (index.html, projects/*.html). Without this, browsers will serve the old cached version and new translations/features won't appear on the live site.
+Every game page has the same order: status, name, what it is, actions, then Role, Team, Time and Engine, then the sections, the next project, and the list of all work.
 
-## Architecture
+## Design system
 
-### Pages
+The tokens and what each one means are at the top of `style.css`. `tools/check.js` fails when spacing, borders or corners use anything else.
 
-- `index.html` — Portfolio homepage with fixed top nav, centered title, two sections: "Shipped Games" and "Personal Projects" displayed as a 3-column card grid
-- `play.html` — Unity WebGL game wrapper. Loads games in iframe via `?game=slug` query param. Has its own game registry object mapping slugs to build paths
-- `projects/*.html` — Project detail pages (greatsword, beamdown, bricks-over-blocks, hampter-ball, dungeons-and-drinks, remote-code-execution, level-design, about)
-- Legacy detail pages at root: `Animal_Ambiguity.html`, `Scrappy_Squirrel.html`, `Model.html` (old styling and nav.js)
+- Space is a `gap` or a top margin, never a bottom margin. The gap above a thing is larger than the gaps inside it.
+- One control does one thing. On the stage, tiles pick a game and buttons open it.
+- Anything that moves has a visible stop button (`clipButton` in `js/site.js`).
+- Only things that can be clicked react to the cursor.
+- A picture is `<figure class="media"><div class="frame">…</div><figcaption>…</figcaption></figure>`.
+- Beside a section title, everything goes in one `<div class="body">`, which sets the rhythm.
+- A string is finished when it exists in both languages, picture descriptions included.
 
-### Stylesheets
+## Code
 
-- `style.css` — All site styles. CSS custom properties in `:root` (primary `#dc2626` red, cyan accent `#22d3ee`, dark bg `#0c0c11`). Key sections: fixed top-nav with CSS hover dropdowns, page-title (centered), card-grid (`repeat(3, 1fr)`), cards (16:9 media aspect ratio, compact body), tags, buttons, detail page components (detail-row, detail-media-grid, attack-grid, stat-grid, detail-callout). Responsive breakpoints at 960px (2-col) and 600px (1-col, mobile hamburger nav)
-- `code-displayer.css` — Syntax highlighting for code snippets in project detail pages
+- `js/games.js`: the nine games on the stage as plain data in both languages.
+- `js/stage.js`: the stage, drawn from `games.js`. A switch holds still for 0.06 s, the hit-stop length from the Greatsword demo.
+- `js/site.js`: nav, buttons, tilt, and clips. A clip is `<video data-src poster>`: it loads near the screen and plays while visible.
+- `js/i18n.js`: the Chinese text. Use `data-i18n="key"` for text, `data-i18n-alt`, `data-i18n-aria-label` or `data-i18n-title` for names that are read out, and `data-zh-href` for a file that differs by language. `lang/zh.json` is a copy that `tools/check.js` writes.
+- `tools/check.js`: run `node tools/check.js` before publishing.
 
-### JavaScript (`js/`)
+All of it stands still when the visitor asks for reduced motion.
 
-- `i18n.js` — EN/中文 language switching. **Translations are embedded directly in this file**, NOT read from `lang/zh.json`. Uses `data-i18n` attributes on HTML elements. Priority: URL param `?lang=` → localStorage → defaults to 'en'. Stores original English text in `data-i18n-en` attributes for reversion. Uses `innerHTML` for replacement (so `<strong>` tags in translations work).
-- `nav.js` — Used by play.html and legacy detail pages only (NOT index.html, NOT projects/*.html). Mobile hamburger toggle, smooth scroll, sticky nav shadow
-- `combat-vfx.js` — Canvas dot grid background effect, used on all projects/*.html pages
+## Media
 
-### i18n System
-
-- **Translations go in `js/i18n.js`** (embedded object), NOT in `lang/zh.json`. The zh.json file is kept in sync as reference but is not read at runtime.
-- Translation keys follow pattern: `section.shipped`, `bob.desc`, `gs.title`, `bd.detail.goal`, `gs.detail.light.p`, etc.
-- Detail page keys use prefix: `bd.detail.*` (beamdown), `gs.detail.*` (greatsword), `bob.detail.*` (bricks over blocks)
-- To add translatable text: add `data-i18n="key.name"` attribute to HTML element, add corresponding key to the `translations` object in `i18n.js`, and keep `zh.json` in sync
-- h1 titles and tags do NOT get `data-i18n` — only descriptive content (paragraphs, section headings, stat labels) does. Follow beamdown.html as reference.
-- Language toggle button (`#lang-toggle`) sits directly in `.top-nav` (outside `.nav-cats`) so it's always visible on all screen sizes
-
-### Index Page Layout
-
-- **Fixed top nav** — Name + title on left, Projects dropdown with hover-to-reveal project links, Home/About links, language toggle, hamburger (mobile only)
-- **Centered title** — "Shawn Zhang" + "Combat & Technical Designer"
-- **Shipped Games** — 3 cards: Bricks Over Blocks (Steam link), Beamdown (Steam link), Hampter Ball (play + itch.io links)
-- **Personal Projects** — Cards with various link combinations (play, details, external)
-- Cards are either `<a class="card">` (entire card is a link) or `<div class="card card--multi-link">` (has internal button links in `.card-links`)
-
-### Unity WebGL Games
-
-Subdirectories with exported Unity WebGL builds — do not modify:
-- `Scrappy_Squirrel_Web/`, `Animal_ Ambiguity_Web/` (note space), `Remote_Code_Execution_Web/`, `Level-Design_3D_Web/`, `Side Scroller Web/`, `WebGL_HB/`
-
-Each contains `index_[Name].html`, `Build/` (.wasm/.data/.js), and `TemplateData/`.
-
-### Media
-
-**All media must go in `Images/` folder** — `content/` is gitignored and not deployed.
-
-Videos use clean, lowercase, no-spaces naming with project prefix:
-- Beamdown: `bd-overview.mp4`, `bd-phase1.mp4`, `bd-crush.mp4`, etc.
-- Greatsword: `gs-showcase.mp4`, `gs-light.mp4`, `gs-heavy.mp4`, `gs-jump.mp4`, `gs-shield.mp4`, `gs-charge.mp4`, `gs-roll.mp4`, `gs-cancel.mp4`, `gs-2h-light.mp4`, `gs-2h-heavy.mp4`, `gs-hitstop.mp4`, `gs-ai-bt.mp4`, `gs-stagger.mp4`, `gs-die.mp4`
-- BOB: `bob-gameplay2.mp4`, `bob-paddle.mp4`
-
-For new videos: copy from `content/` to `Images/` with a clean `{prefix}-{name}.mp4` name, then reference from `Images/`. Never reference `content/` in HTML.
+- `Images/stage/`: pictures for the stage; `-t` files are the small ones in the picker.
+- `Images/web/`: the clips the site plays (720p, no sound) and a poster for each. The larger originals sit in `Images/`.
+- Label concept art, studio renders and older builds as such.

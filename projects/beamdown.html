@@ -3,198 +3,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beamdown - Shawn Zhang</title>
-    <meta name="description" content="Shawn Zhang - Combat Designer portfolio. Shipped 2 Steam titles. Specialized in melee combat systems and gameplay design.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23dc2626'/><text x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' fill='white' text-anchor='middle'>SZ</text></svg>">
-    <link rel="stylesheet" href="../style.css">
+    <title data-i18n="t.beamdown">Beamdown - Shawn Zhang</title>
+    <meta name="description" content="Shawn Zhang - Technical Designer portfolio. Two games on Steam, plus game systems, tools and AI agent workflows.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2312151d'/><path d='M23 4 14 28h-5L18 4z' fill='%23f3f5f9'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@50..100,500..800&display=swap">
+    <link rel="stylesheet" href="../style.css?v=6">
 </head>
-<body>
-    <canvas id="combat-canvas" class="dot-grid"></canvas>
-    <nav class="top-nav">
-        <a href="../" class="nav-name">Shawn Zhang <span class="nav-title">Combat Designer</span></a>
-        <button id="lang-toggle" class="lang-toggle" title="Switch language">中文</button>
-        <div class="nav-cats">
-            <a href="../" class="nav-link" data-i18n="nav.home">Home</a>
-            <div class="nav-cat">
-                <span class="nav-cat-label" data-i18n="nav.works">Projects</span>
-                <div class="nav-dropdown">
-                    <a href="greatsword.html" data-i18n="nav.dd.greatsword">Greatsword Combat System</a>
-                    <a href="beamdown.html">Beamdown</a>
-                    <a href="bricks-over-blocks.html">Bricks Over Blocks</a>
-                    <a href="dungeons-and-drinks.html">Dungeons & Drinks</a>
-                    <a href="hampter-ball.html">Hampter Ball</a>
-                </div>
-            </div>
-            <a href="about.html" class="nav-link" data-i18n="nav.about">About</a>
+<body style="--tint:#5fdc9a">
+    <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
+    <nav class="top-nav" aria-label="Main" data-i18n-aria-label="aria.nav">
+        <a href="../" class="nav-name"><span data-i18n="page.name">Shawn Zhang</span><span class="nav-title" data-i18n="nav.title">Technical Designer</span></a>
+        <div class="nav-links">
+            <a href="../#work" aria-current="true" data-i18n="nav.work">Work</a>
+            <a href="../contact.html" data-i18n="nav.contact">Contact</a>
         </div>
-        <button class="nav-toggle" aria-label="Toggle navigation">
-            <span></span><span></span><span></span>
-        </button>
+        <button id="lang-toggle" class="lang-toggle" type="button" lang="zh-CN">中文</button>
     </nav>
 
-    <main class="detail-content">
-        <a href="../" class="detail-back" data-i18n="nav.back">&larr; Back to Portfolio</a>
-
-        <header class="detail-header">
-            <div class="tag-row">
-                <span class="tag tag-platform">Steam</span>
-                <span class="tag tag-engine">Unity C#</span>
-                <span class="tag tag-role" data-i18n="tag.bossui">Boss Combat Designer / UI</span>
-            </div>
-            <h1>Beamdown — Boss 1: Berserk Pulse Tank</h1>
+    <header class="hero" style="--at:30% 50%">
+        <div class="hero-media"><video muted loop playsinline preload="none" poster="../Images/web/bd-overview.webp" data-src="../Images/web/bd-overview.mp4" width="1280" height="720"></video></div>
+        <div class="wrap">
+            <p class="status done"><i></i><span data-i18n="st.steam">On Steam</span></p>
+            <h1 data-i18n="bd.name">Beamdown, Boss&nbsp;1: Berserk Pulse Tank</h1>
             <p data-i18n="bd.detail.desc">University of Utah EAE Capstone. 30-person team. Shipped on Steam. I designed the complete Boss 1 combat encounter and implemented the full UI pipeline.</p>
-            <div class="detail-actions">
-                <a href="https://store.steampowered.com/app/3466230/Beamdown/" class="btn btn-primary" target="_blank">Steam Page</a>
+            <div class="actions">
+                <a href="https://store.steampowered.com/app/3466230/Beamdown/" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="link.steam">Steam page</a>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <section class="detail-section">
-            <div class="detail-media">
-                <img src="../Images/bd-header.jpg" alt="Beamdown">
-            </div>
-        </section>
-
-        <section class="detail-section">
-            <div class="stat-grid">
-                <div class="stat-item">
-                    <span class="stat-value">Unity C#</span>
-                    <span class="stat-label">Engine</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value">30</span>
-                    <span class="stat-label" data-i18n="bd.detail.team.label">Team Members</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value" data-i18n="bd.detail.role.val">Boss 1 Design + UI</span>
-                    <span class="stat-label" data-i18n="bd.detail.role.label">My Role</span>
-                </div>
-            </div>
-        </section>
+    <main id="main" class="detail-content">
+            <dl class="facts">
+                <div><dt data-i18n="fact.role">Role</dt><dd data-i18n="beamdown.role">Boss 1 combat design and UI</dd></div>
+                <div><dt data-i18n="fact.team">Team</dt><dd data-i18n="beamdown.team">30 people</dd></div>
+                <div><dt data-i18n="fact.time">Time</dt><dd data-i18n="beamdown.time">University capstone</dd></div>
+                <div><dt data-i18n="fact.engine">Engine</dt><dd>Unity C#</dd></div>
+            </dl>
 
         <section class="detail-section">
             <h2 data-i18n="bd.detail.goal">Design Goal</h2>
+            <div class="body">
             <p data-i18n="bd.detail.goal.p">As the game's first boss fight, the design goal was to systematically teach three core skills — attacking, dodging, and spacing management — with minimal frustration, while establishing player expectations for boss fight rhythm through a three-phase escalation structure.</p>
-            <div class="detail-callout">
+            <div class="callout">
                 <p data-i18n="bd.detail.pillars">Design Pillars: Engaging / Unique / Difficult / Multiple Stages / Test Specific Skills / Teach Player How to Play Better.</p>
+            </div>
             </div>
         </section>
 
         <section class="detail-section">
             <h2 data-i18n="bd.detail.phases">Three-Phase Escalation Design</h2>
-            <div class="detail-media">
-                <video autoplay loop muted playsinline><source src="../Images/bd-overview.mp4" type="video/mp4"></video>
-            </div>
+            <div class="body">
+            <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-overview.webp" data-src="../Images/web/bd-overview.mp4" width="1280" height="720"></video></div></figure>
 
-            <div class="detail-row">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/bd-phase1.mp4" type="video/mp4"></video>
-                </div>
+            <div class="split">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-phase1.webp" data-src="../Images/web/bd-phase1.mp4" width="1280" height="720"></video></div></figure>
                 <div>
                     <h3 data-i18n="bd.detail.p1">Phase 1 — Tutorial Phase</h3>
                     <p data-i18n="bd.detail.p1.desc">Boss slowly tracks the player with only Crush Attack available. The purpose is to let players learn the Tell → Attack → Recover rhythm in a low-pressure environment, mastering dodge timing and spacing control.</p>
                 </div>
             </div>
 
-            <div class="detail-row">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/bd-phase2.mp4" type="video/mp4"></video>
-                </div>
+            <div class="split">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-phase2.webp" data-src="../Images/web/bd-phase2.mp4" width="1280" height="720"></video></div></figure>
                 <div>
                     <h3 data-i18n="bd.detail.p2">Phase 2 — Positioning Challenge</h3>
                     <p data-i18n="bd.detail.p2.desc">Opens with Rock Slam creating debris obstacles across the arena, then unlocks Shockwave Slam (ring AOE). Players are forced to upgrade from passive standing to active repositioning, while utilizing arena obstacles for cover.</p>
                 </div>
             </div>
 
-            <div class="detail-row">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/bd-phase3.mp4" type="video/mp4"></video>
-                </div>
+            <div class="split">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-phase3.webp" data-src="../Images/web/bd-phase3.mp4" width="1280" height="720"></video></div></figure>
                 <div>
                     <h3 data-i18n="bd.detail.p3">Phase 3 — Skill Stacking & Full Arena Pressure</h3>
                     <p data-i18n="bd.detail.p3.desc">Phase 3 doesn't introduce entirely new attack types — instead it combines and layers attacks from the previous phases to escalate pressure. Rock Slam and Shockwave Slam fire simultaneously — players must dodge randomly scattered debris while also avoiding the expanding ring shockwave, severely compressing safe space. When players try to close in on the Boss, Spinning Blast fires in four directions to punish reckless aggression.</p>
                 </div>
             </div>
 
-            <div class="detail-row">
-                <div class="detail-media">
-                    <video autoplay loop muted playsinline><source src="../Images/bd-minion.mp4" type="video/mp4"></video>
-                </div>
+            <div class="split">
+                <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-minion.webp" data-src="../Images/web/bd-minion.mp4" width="1280" height="720"></video></div></figure>
                 <div>
-                    <h3>Minion Mechanic</h3>
+                    <h3 data-i18n="bd.minion">Minion mechanic</h3>
                     <p data-i18n="bd.detail.p3.minion">6 minions spawn at the start. Minions extend their arms to grab and lock down the player for ~3 seconds. If the Boss attacks during this window, the player faces an unavoidable lethal threat — forcing players to prioritize clearing minions before engaging the Boss.</p>
                 </div>
+            </div>
             </div>
         </section>
 
         <section class="detail-section">
             <h2 data-i18n="bd.detail.attacks">Attack Design</h2>
+            <div class="body">
             <p data-i18n="bd.detail.attacks.intro">All attacks follow a Tell → Attack → Recover rhythm, giving players clear reaction windows. 4 attack types cover different spatial threat dimensions:</p>
 
-            <div class="attack-grid">
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/bd-crush.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="bd.detail.crush">Crush Attack</h3>
+            <div class="media-grid">
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-crush.webp" data-src="../Images/web/bd-crush.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="bd.detail.crush">Crush Attack</h3>
                         <p data-i18n="bd.detail.crush.desc">Melee tracking attack. During the Tell phase, continuously tracks the player's position as the landing point, leaping toward the target in a ballistic arc. Tests dodge timing.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/bd-shockwave.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="bd.detail.shockwave">Shockwave Slam</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-shockwave.webp" data-src="../Images/web/bd-shockwave.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="bd.detail.shockwave">Shockwave Slam</h3>
                         <p data-i18n="bd.detail.shockwave.desc">Ring AOE expanding outward from the Boss. Includes distance detection: if the player is close, Boss leaps back first before releasing, ensuring readability at any range.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/bd-rockslam.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="bd.detail.rockslam">Rock Slam</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-rockslam.webp" data-src="../Images/web/bd-rockslam.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="bd.detail.rockslam">Rock Slam</h3>
                         <p data-i18n="bd.detail.rockslam.desc">Area denial. Boss slams the ground triggering scattered rocks with shadow warnings. In Phase 3, combined with Shockwave Slam to drastically compress safe space.</p>
-                    </div>
                 </div>
 
-                <div class="attack-card">
-                    <div class="detail-media">
-                        <video autoplay loop muted playsinline><source src="../Images/bd-spinblast.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="attack-card-body">
-                        <h3 data-i18n="bd.detail.spinblast">Spinning Blast</h3>
+                <div class="media-card">
+                    <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-spinblast.webp" data-src="../Images/web/bd-spinblast.mp4" width="1280" height="720"></video></div></figure>
+                    <h3 data-i18n="bd.detail.spinblast">Spinning Blast</h3>
                         <p data-i18n="bd.detail.spinblast.desc">Close-range punishment. Boss spins firing in four directions, creating gaps to weave through. In Phase 3, counters players who close in, forcing mid-to-long range engagement.</p>
-                    </div>
                 </div>
+            </div>
             </div>
         </section>
 
         <section class="detail-section">
             <h2 data-i18n="bd.detail.chooser">Attack Selection Rules</h2>
-            <div class="detail-callout">
+            <div class="body">
+            <div class="callout">
                 <p data-i18n="bd.detail.chooser.p">No consecutive repeats of the same attack. Heavy attacks (Rock Slam, Spinning Blast) cannot fire back-to-back, forcing the Boss to alternate between "high pressure → breathing room → high pressure." Attack triggers split into two paths: melee trigger (player enters melee range → immediate attack selection) and impatience trigger (chase exceeds time threshold → proactive attack), ensuring the Boss cannot be kited.</p>
+            </div>
             </div>
         </section>
 
         <section class="detail-section">
             <h2 data-i18n="bd.detail.result">Final Result</h2>
-            <div class="detail-media">
-                <video autoplay loop muted playsinline><source src="../Images/bd-combo.mp4" type="video/mp4"></video>
+            <div class="body">
+            <figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/bd-combo.webp" data-src="../Images/web/bd-combo.mp4" width="1280" height="720"></video></div></figure>
             </div>
         </section>
     </main>
 
-    <script>
-        const toggle = document.querySelector('.nav-toggle');
-        const cats = document.querySelector('.nav-cats');
-        toggle.addEventListener('click', () => { cats.classList.toggle('open'); toggle.classList.toggle('active'); });
-        cats.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => { cats.classList.remove('open'); toggle.classList.remove('active'); }); });
-    </script>
-    <script src="../js/combat-vfx.js"></script>
-    <script src="../js/i18n.js?v=6"></script>
+    <a class="next" href="greatsword.html"><img src="../Images/stage/gs.webp" alt="" loading="lazy"><div class="wrap"><span data-i18n="next">Next project</span><strong data-i18n="gs.title">Greatsword Combat System</strong></div></a>
+    <section class="wrap all-work">
+        <h2 data-i18n="all">All work</h2>
+        <ul>
+            <li><a href="../projects/only-boss-fights.html"><b>Only Boss Fights</b><span data-i18n="kind.obf">2D boss rush</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/combat-gym.html"><b>Combat Gym</b><span data-i18n="kind.cg">Third-person sword and magic</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/beamdown.html" aria-current="page"><b>Beamdown</b><span data-i18n="kind.bd">Boss fight and UI</span><i data-i18n="here">You are here</i></a></li>
+            <li><a href="../projects/greatsword.html"><b data-i18n="gs.title">Greatsword Combat System</b><span data-i18n="kind.gs">Third-person melee system</span><i data-i18n="st.demo">Finished demo</i></a></li>
+            <li><a href="../projects/incremental-blacksmith.html"><b>Incremental Blacksmith</b><span data-i18n="kind.ib">First-person forging</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/project-mayhem.html"><b>Project Mayhem</b><span data-i18n="kind.pm">Top-down arena roguelite</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/bricks-over-blocks.html"><b>Bricks Over Blocks</b><span data-i18n="kind.bob">Brick breaker platformer</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/hampter-ball.html"><b>Hampter Ball</b><span data-i18n="kind.hb">Physics brawler</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/dungeons-and-drinks.html"><b>Dungeons &amp; Drinks</b><span data-i18n="kind.dnd">Mobile roguelite and tavern tycoon</span><i data-i18n="st.course">Course project</i></a></li>
+        </ul>
+    </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <h2 data-i18n="foot.title">Want to build something together?</h2>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" href="../contact.html" data-i18n="contact.me">Contact me</a>
+                <a class="btn" href="https://www.linkedin.com/in/yuxiao-zhang-dev" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js?v=12"></script>
+    <script src="../js/site.js?v=2"></script>
 </body>
 </html>

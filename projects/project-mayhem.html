@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="t.project-mayhem">Project Mayhem - Shawn Zhang</title>
+    <meta name="description" content="A top-down arena roguelite in Unreal Engine 5 that controls like a MOBA, with a hero built around one very large sword.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2312151d'/><path d='M23 4 14 28h-5L18 4z' fill='%23f3f5f9'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Saira:wdth,wght@50..100,500..800&display=swap">
+    <link rel="stylesheet" href="../style.css?v=6">
+</head>
+<body style="--tint:#a58cff">
+    <a class="skip" href="#main" data-i18n="skip">Skip to the content</a>
+    <nav class="top-nav" aria-label="Main" data-i18n-aria-label="aria.nav">
+        <a href="../" class="nav-name"><span data-i18n="page.name">Shawn Zhang</span><span class="nav-title" data-i18n="nav.title">Technical Designer</span></a>
+        <div class="nav-links">
+            <a href="../#work" aria-current="true" data-i18n="nav.work">Work</a>
+            <a href="../contact.html" data-i18n="nav.contact">Contact</a>
+        </div>
+        <button id="lang-toggle" class="lang-toggle" type="button" lang="zh-CN">中文</button>
+    </nav>
+    <header class="hero" style="--at:60% 30%">
+        <div class="hero-media"><img src="../Images/stage/pm.webp" alt=""></div>
+        <div class="wrap">
+            <p class="status wip"><i></i><span data-i18n="wip.status">In progress</span></p>
+            <h1>Project Mayhem</h1>
+            <p data-i18n="pm.d.intro">A top-down arena roguelite that controls like a MOBA. Click to move, read the fight, react fast, and pick an upgrade before the next round.</p>
+            <p class="note" data-i18n="pm.d.pic">Concept render, not gameplay. The name is a working title</p>
+        </div>
+    </header>
+
+    <main id="main" class="detail-content">
+            <dl class="facts">
+                <div><dt data-i18n="fact.role">Role</dt><dd data-i18n="project-mayhem.role">Design, direction and playtesting</dd></div>
+                <div><dt data-i18n="fact.team">Team</dt><dd data-i18n="project-mayhem.team">Solo, with AI coding agents</dd></div>
+                <div><dt data-i18n="fact.time">Time</dt><dd data-i18n="project-mayhem.time">Since December 2026</dd></div>
+                <div><dt data-i18n="fact.engine">Engine</dt><dd>Unreal Engine 5 C++</dd></div>
+            </dl>
+
+        <section class="detail-section numbers">
+            <div class="stat-grid"><div class="stat-item"><span class="stat-value">20</span><span class="stat-label" data-i18n="pm.d.s1">Timed rounds in a run, with a boss every fifth</span></div><div class="stat-item"><span class="stat-value">10</span><span class="stat-label" data-i18n="pm.d.s2">Upgrades in the pool, three offered after a round</span></div><div class="stat-item"><span class="stat-value" data-i18n="u.035">0.35 s</span><span class="stat-label" data-i18n="pm.d.s3">How early you can press an ability and still get it</span></div></div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="pm.d.kit">One hero, one sword</h2>
+            <div class="body">
+            <p data-i18n="pm.d.kit.p">Everything the swordsman does is melee, so every button is also a choice about where to stand.</p>
+            <p class="note" data-i18n="pm.d.p1">Animation previews, not gameplay</p>
+            <div class="media-grid"><div class="media-card"><figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/pm-q.webp" data-src="../Images/web/pm-q.mp4" width="1120" height="630"></video></div></figure><h3 data-i18n="pm.d.q.h">Q: Power slashes</h3><p data-i18n="pm.d.q">Three presses, three slashes, for 10, 10 and 20 damage. The last reaches farther and wider. Between presses he is free to move or do something else.</p></div><div class="media-card"><figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/pm-e.webp" data-src="../Images/web/pm-e.mp4" width="1120" height="630"></video></div></figure><h3 data-i18n="pm.d.e.h">E: Sword vault</h3><p data-i18n="pm.d.e">He plants the sword, flips over it and smashes down 5 m away, passing over enemies on the way.</p></div><div class="media-card"><figure class="media"><div class="frame"><video muted loop playsinline preload="none" poster="../Images/web/pm-r.webp" data-src="../Images/web/pm-r.mp4" width="1120" height="630"></video></div></figure><h3 data-i18n="pm.d.r.h">R: Falling sword</h3><p data-i18n="pm.d.r">A giant sword drops for 70 damage and stands for 5 seconds. Use E on it and he launches 10 m for double his usual smash.</p></div><div class="media-card"><h3 data-i18n="pm.d.w.h">W: Last stand</h3><p data-i18n="pm.d.w">Always on. The lower his health, the faster he attacks, up to twice as fast at 10% health. He glows brighter as he gets hurt, so the danger is easy to see.</p></div></div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="pm.d.click">Clicks that do what you meant</h2>
+            <div class="body">
+            <ul><li data-i18n="pm.d.c1">Press an ability up to 0.35 s before it is ready and it still goes off.</li><li data-i18n="pm.d.c2">A moving enemy can be clicked where it was 0.1 s ago, because that is where your eye still sees it.</li><li data-i18n="pm.d.c3">An enemy slam shows its circle for a full second, so getting hit is your call.</li></ul>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="pm.d.read">A darker floor, a clearer fight</h2>
+            <div class="body">
+            <p data-i18n="pm.d.read.p">Seen from above, the floor is most of the picture. I had our arena measured next to five games with a similar camera, and ours was the brightest on screen. We brought it down from 39 to 27 on a scale of 100, close to Hades at 22, so the hero and the danger stand out.</p>
+            <figure class="media"><div class="frame"><img src="../Images/stage/pm-hall.webp" alt="The swordsman on a red carpet facing two purple beasts in a dark stone hall" data-i18n-alt="alt.project-mayhem.1" width="1600" height="900" loading="lazy"></div><figcaption data-i18n="pm.d.p2">The hall. Concept render</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="pm.d.box">What it looks like today</h2>
+            <div class="body">
+            <p data-i18n="pm.d.box.p">A full run works, from the first round to the last boss. The hero and his moves are in, while the arena and the enemies are still plain shapes.</p>
+            <figure class="media"><div class="frame"><img src="../Images/stage/pm-greybox.webp" alt="A greybox arena where a boss slams a red circle around the hero" data-i18n-alt="alt.project-mayhem.2" width="1280" height="720" loading="lazy"></div><figcaption data-i18n="pm.d.p3">A boss slam in the running game, before the swordsman went in</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="pm.d.next">What comes next</h2>
+            <div class="body">
+            <ul><li data-i18n="pm.d.n1">The first sword modifier</li><li data-i18n="pm.d.n2">Boss modifiers</li><li data-i18n="pm.d.n3">A new look for the hero</li><li data-i18n="pm.d.n4">More heroes, at least four in all</li></ul>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2 data-i18n="pm.d.made">How it is made</h2>
+            <div class="body">
+            <p data-i18n="pm.d.made.p">I design, direct and playtest the game. AI coding agents write most of the code, and most of the models were made with AI tools under my direction.</p>
+            </div>
+        </section>
+    </main>
+
+    <a class="next" href="only-boss-fights.html"><img src="../Images/stage/obf.webp" alt="" loading="lazy"><div class="wrap"><span data-i18n="next">Next project</span><strong>Only Boss Fights</strong></div></a>
+    <section class="wrap all-work">
+        <h2 data-i18n="all">All work</h2>
+        <ul>
+            <li><a href="../projects/only-boss-fights.html"><b>Only Boss Fights</b><span data-i18n="kind.obf">2D boss rush</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/combat-gym.html"><b>Combat Gym</b><span data-i18n="kind.cg">Third-person sword and magic</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/beamdown.html"><b>Beamdown</b><span data-i18n="kind.bd">Boss fight and UI</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/greatsword.html"><b data-i18n="gs.title">Greatsword Combat System</b><span data-i18n="kind.gs">Third-person melee system</span><i data-i18n="st.demo">Finished demo</i></a></li>
+            <li><a href="../projects/incremental-blacksmith.html"><b>Incremental Blacksmith</b><span data-i18n="kind.ib">First-person forging</span><i data-i18n="wip.status">In progress</i></a></li>
+            <li><a href="../projects/project-mayhem.html" aria-current="page"><b>Project Mayhem</b><span data-i18n="kind.pm">Top-down arena roguelite</span><i data-i18n="here">You are here</i></a></li>
+            <li><a href="../projects/bricks-over-blocks.html"><b>Bricks Over Blocks</b><span data-i18n="kind.bob">Brick breaker platformer</span><i data-i18n="st.steam">On Steam</i></a></li>
+            <li><a href="../projects/hampter-ball.html"><b>Hampter Ball</b><span data-i18n="kind.hb">Physics brawler</span><i data-i18n="st.play">Playable now</i></a></li>
+            <li><a href="../projects/dungeons-and-drinks.html"><b>Dungeons &amp; Drinks</b><span data-i18n="kind.dnd">Mobile roguelite and tavern tycoon</span><i data-i18n="st.course">Course project</i></a></li>
+        </ul>
+    </section>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <h2 data-i18n="foot.title">Want to build something together?</h2>
+            </div>
+            <div class="actions">
+                <a class="btn btn-primary" href="../contact.html" data-i18n="contact.me">Contact me</a>
+                <a class="btn" href="https://www.linkedin.com/in/yuxiao-zhang-dev" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js?v=12"></script>
+    <script src="../js/site.js?v=2"></script>
+</body>
+</html>
